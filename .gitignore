@@ -5,3 +5,5 @@ channels
 package-lock.json
 chat_history.jsonl
 users
+.jwt-secret
+chat_history.jsonl
