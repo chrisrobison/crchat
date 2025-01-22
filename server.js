@@ -749,8 +749,14 @@ app.post('/api/upload', uploadMiddleware, (req, res) => {
         if (!req.file) {
             return sendResponse(res, 400, 'No file uploaded');
         }
+        
+        // Get the user ID from the verified token
+        const token = getTokenFromRequest(req);
+        const decoded = jwt.verify(token, JWT_SECRET);
+        
+        // Construct the URL using the user's ID
+        const fileUrl = `/users/${decoded.userId}/uploads/${req.file.filename}`;
 
-        const fileUrl = `/uploads/${path.basename(req.file.path)}`;
         console.log(`Saving to ${fileUrl}`);
         return sendResponse(res, 200, 'File uploaded successfully', {
             filename: req.file.filename,
