@@ -173,3 +173,7 @@ For support, email cdr@cdr2.com or open an issue in the GitHub repository.
 
 ---
 Made with ❤️ by [Christopher Robison](mailto:cdr@cdr2.com)
+
+## Runtime data
+
+`users.jsonl`, `users/`, `chat_history.jsonl`, uploads and `.jwt-secret` are created by the server at runtime and are gitignored. They contain personal data and credentials (emails, phone numbers, password hashes, private messages) and must never be committed. The server creates empty files/directories on first start, so no seed data is required.
