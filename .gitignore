@@ -7,3 +7,13 @@ chat_history.jsonl
 users
 .jwt-secret
 chat_history.jsonl
+
+# Runtime user and chat data (personal data, never commit)
+users.jsonl
+users/
+chat_history.jsonl
+chat_history*.jsonl
+uploads/
+chats/
+channels/
+.jwt-secret
